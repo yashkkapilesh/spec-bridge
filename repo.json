@@ -1,0 +1,6 @@
+{
+  "name": "spec-bridge",
+  "description": "The PM's on-ramp to spec-driven development. Compile a PRD (Markdown, Google Doc, Notion) into GitHub Spec Kit and OpenSpec specs with EARS acceptance criteria, get a gap report of what a coding agent would trip on, and detect drift when either side changes. CLI, MCP server and Agent Skill. Local, zero deps.",
+  "topics": ["product-management", "prd", "spec-driven-development", "spec-kit", "openspec", "ears", "requirements-engineering", "mcp-server", "claude-code", "coding-agents", "acceptance-criteria", "cli"],
+  "homepage": ""
+}

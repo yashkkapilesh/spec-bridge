@@ -1,0 +1,56 @@
+{
+  "name": "spec-bridge",
+  "version": "0.1.0",
+  "description": "The PM's on-ramp to spec-driven development: compile a PRD into GitHub Spec Kit / OpenSpec specs with EARS acceptance criteria, a gap report and drift detection. CLI + MCP server + Agent Skill.",
+  "type": "module",
+  "bin": {
+    "spec-bridge": "bin/spec-bridge.js"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "skill/",
+    "examples/prd-team-invites.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "node scripts/lint.js",
+    "check": "npm run lint && npm test",
+    "examples": "node scripts/build-examples.js",
+    "demo": "node bin/spec-bridge.js demo"
+  },
+  "keywords": [
+    "prd",
+    "spec-kit",
+    "openspec",
+    "ears",
+    "requirements",
+    "spec-driven-development",
+    "product-management",
+    "mcp",
+    "coding-agents",
+    "claude-code",
+    "acceptance-criteria"
+  ],
+  "author": "yashkkapilesh",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yashkkapilesh/spec-bridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yashkkapilesh/spec-bridge/issues"
+  },
+  "homepage": "https://github.com/yashkkapilesh/spec-bridge#readme"
+}

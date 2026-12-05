@@ -1,0 +1,67 @@
+name: 'spec-bridge'
+description: 'Gate PRDs on agent-readiness: EARS gap report (SARIF), blocker threshold and Spec Kit / OpenSpec drift check.'
+author: 'yashkkapilesh'
+branding:
+  icon: 'git-merge'
+  color: 'blue'
+inputs:
+  prd:
+    description: 'Path to the PRD (Markdown, HTML, Google Doc or Notion export).'
+    required: true
+  max-blockers:
+    description: 'Fail if the PRD has more blockers than this (empty = no gate).'
+    required: false
+    default: ''
+  min-ready:
+    description: 'Fail if the agent-ready percentage is below this (empty = no gate).'
+    required: false
+    default: ''
+  strict:
+    description: 'Treat "no acceptance criteria" as a blocker.'
+    required: false
+    default: 'false'
+  sarif:
+    description: 'Write a SARIF file to this path (upload it with github/codeql-action/upload-sarif).'
+    required: false
+    default: ''
+  sync-check:
+    description: 'Also run "spec-bridge sync --check" and fail on drift between PRD and generated specs.'
+    required: false
+    default: 'false'
+  sync-dir:
+    description: 'Directory containing .spec-bridge/lock.json.'
+    required: false
+    default: '.'
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      with:
+        node-version: '22'
+    - name: Gap report
+      shell: bash
+      env:
+        SB: ${{ github.action_path }}/bin/spec-bridge.js
+        PRD: ${{ inputs.prd }}
+        MAX_BLOCKERS: ${{ inputs.max-blockers }}
+        MIN_READY: ${{ inputs.min-ready }}
+        STRICT: ${{ inputs.strict }}
+        SARIF: ${{ inputs.sarif }}
+      run: |
+        set -euo pipefail
+        args=(gaps "$PRD" --no-color)
+        [[ "$STRICT" == "true" ]] && args+=(--strict)
+        [[ -n "$MAX_BLOCKERS" ]] && args+=(--max-blockers "$MAX_BLOCKERS")
+        [[ -n "$MIN_READY" ]] && args+=(--min-ready "$MIN_READY")
+        if [[ -n "$SARIF" ]]; then
+          node "$SB" gaps "$PRD" --format sarif -o "$SARIF" || true
+        fi
+        node "$SB" gaps "$PRD" --format md >> "$GITHUB_STEP_SUMMARY" || true
+        node "$SB" "${args[@]}"
+    - name: Drift check
+      if: ${{ inputs.sync-check == 'true' }}
+      shell: bash
+      env:
+        SB: ${{ github.action_path }}/bin/spec-bridge.js
+        DIR: ${{ inputs.sync-dir }}
+      run: node "$SB" sync --dir "$DIR" --check --no-color

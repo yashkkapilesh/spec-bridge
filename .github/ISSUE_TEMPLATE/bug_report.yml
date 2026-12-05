@@ -1,0 +1,28 @@
+name: Bug report
+description: Something went wrong (wrong parse, bad EARS rewrite, crash, sync issue)
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command you ran and the output.
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Minimal PRD snippet
+      description: The smallest PRD excerpt that reproduces it. Please remove anything confidential.
+      render: markdown
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: version
+    attributes:
+      label: spec-bridge version and Node version
+      placeholder: "spec-bridge 0.1.0, node 22.x, macOS"
+    validations:
+      required: true

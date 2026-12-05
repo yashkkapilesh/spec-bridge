@@ -1,0 +1,36 @@
+name: New gap rule
+description: Propose a new check for something a coding agent would trip on
+labels: [rule]
+body:
+  - type: input
+    id: id
+    attributes:
+      label: Rule id
+      placeholder: missing-error-behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: trips
+    attributes:
+      label: What would an agent trip on?
+    validations:
+      required: true
+  - type: textarea
+    id: positive
+    attributes:
+      label: Examples that SHOULD be flagged
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: negative
+    attributes:
+      label: Examples that should NOT be flagged
+      render: markdown
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Default severity
+      options: [blocker, warning]

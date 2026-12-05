@@ -1,0 +1,1376 @@
+{
+  "tool": "spec-bridge",
+  "version": "0.1.0",
+  "source": "examples/prd-team-invites.md",
+  "format": "markdown",
+  "title": "Team Invites & Roles",
+  "headline": "PRD → 18 agent-ready requirements, 12 blockers",
+  "summary": {
+    "requirements": 28,
+    "agentReady": 18,
+    "blocked": 10,
+    "blockers": 12,
+    "warnings": 25,
+    "stories": 4,
+    "successCriteria": 4,
+    "scenarios": 28,
+    "derivedScenarios": 25,
+    "byRule": {
+      "vague-term": 2,
+      "missing-trigger": 1,
+      "conflicting-statements": 2,
+      "missing-actor": 1,
+      "undefined-entity": 1,
+      "tbd": 1,
+      "unmeasurable-success-criterion": 1,
+      "open-question": 3
+    },
+    "byPattern": {
+      "ubiquitous": 21,
+      "event": 4,
+      "unwanted": 1,
+      "state": 1,
+      "optional": 1
+    },
+    "readiness": 64
+  },
+  "findings": [
+    {
+      "ref": "G-001",
+      "rule": "vague-term",
+      "title": "Vague term",
+      "severity": "blocker",
+      "itemId": "FR-009",
+      "line": 69,
+      "message": "\"intuitive\", \"fast\" is not measurable; an agent will guess what it means.",
+      "suggestion": "Replace with a threshold or observable behaviour (e.g. \"within 2 seconds at p95\", \"in at most 3 clicks\").",
+      "excerpt": "intuitive, fast",
+      "related": [],
+      "clarify": "\"intuitive\", \"fast\" is not measurable - specify a threshold or observable behaviour"
+    },
+    {
+      "ref": "G-002",
+      "rule": "missing-trigger",
+      "title": "Missing trigger / timing",
+      "severity": "blocker",
+      "itemId": "FR-010",
+      "line": 70,
+      "message": "\"reminder\" implies something happens at a point in time, but no trigger or schedule is given.",
+      "suggestion": "Add the trigger: \"WHEN <event>\" or a schedule (\"3 days after the invite is sent, max 2 reminders\").",
+      "excerpt": "reminder",
+      "related": [],
+      "clarify": "when does \"reminder\" happen? - trigger/schedule not specified"
+    },
+    {
+      "ref": "G-003",
+      "rule": "conflicting-statements",
+      "title": "Conflicting statements",
+      "severity": "blocker",
+      "itemId": "FR-012",
+      "line": 75,
+      "message": "Conflicts with FR-005 (line 65): 7 days vs 14 days.",
+      "suggestion": "Pick one; delete or reword the other (FR-005: \"Invite links must expire after 7 days.\").",
+      "excerpt": "7 days vs 14 days",
+      "related": [
+        "FR-005"
+      ],
+      "clarify": "conflicts with FR-005 (7 days vs 14 days) - which is correct?"
+    },
+    {
+      "ref": "G-004",
+      "rule": "missing-actor",
+      "title": "Missing actor / permission",
+      "severity": "blocker",
+      "itemId": "FR-013",
+      "line": 76,
+      "message": "Passive \"can be revoked\" hides who is allowed to do it; an agent will invent the permission model.",
+      "suggestion": "State the actor: \"<role> can revoke ...\" and what happens for other roles.",
+      "excerpt": "can be revoked",
+      "related": [],
+      "clarify": "who can revoke? - permission not specified"
+    },
+    {
+      "ref": "G-005",
+      "rule": "vague-term",
+      "title": "Vague term",
+      "severity": "blocker",
+      "itemId": "FR-014",
+      "line": 77,
+      "message": "\"immediately\" is not measurable; an agent will guess what it means.",
+      "suggestion": "Replace with a threshold or observable behaviour (e.g. \"within 2 seconds at p95\", \"in at most 3 clicks\").",
+      "excerpt": "immediately",
+      "related": [],
+      "clarify": "\"immediately\" is not measurable - specify a threshold or observable behaviour"
+    },
+    {
+      "ref": "G-006",
+      "rule": "undefined-entity",
+      "title": "Undefined entity / term",
+      "severity": "blocker",
+      "itemId": "FR-015",
+      "line": 78,
+      "message": "\"Seat Limit\" is used but never defined.",
+      "suggestion": "Add \"Seat Limit\" to a Glossary/Key Entities section: what it is, key attributes, who owns it.",
+      "excerpt": "Seat Limit",
+      "related": [],
+      "clarify": "\"Seat Limit\" is not defined - what is it?"
+    },
+    {
+      "ref": "G-007",
+      "rule": "conflicting-statements",
+      "title": "Conflicting statements",
+      "severity": "blocker",
+      "itemId": "FR-022",
+      "line": 88,
+      "message": "Contradicts non-goal at line 20: \"SSO / SCIM provisioning (tracked separately for the Enterprise plan)\".",
+      "suggestion": "Either remove the requirement or update the Non-goals section.",
+      "excerpt": "SSO / SCIM provisioning (tracked separately for the Enterpri",
+      "related": [],
+      "clarify": "contradicts non-goal \"SSO / SCIM provisioning (tracked separately for the Enterpri\" (line 20) - in or out of scope?"
+    },
+    {
+      "ref": "G-008",
+      "rule": "tbd",
+      "title": "TBD / placeholder",
+      "severity": "blocker",
+      "itemId": "FR-024",
+      "line": 93,
+      "message": "Requirement contains \"TBD\"; the decision has not been made.",
+      "suggestion": "Decide the value/behaviour or move it to Open Questions and out of scope for this change.",
+      "excerpt": "TBD",
+      "related": [],
+      "clarify": "undecided (TBD) - decide before implementation"
+    },
+    {
+      "ref": "G-009",
+      "rule": "unmeasurable-success-criterion",
+      "title": "Unmeasurable success criterion",
+      "severity": "blocker",
+      "itemId": "SC-004",
+      "line": 107,
+      "message": "Success criterion has no target number, so \"done\" cannot be verified.",
+      "suggestion": "Add a baseline, target and time window, e.g. \"from 41% to 60% within 30 days of launch\".",
+      "excerpt": "",
+      "related": [],
+      "clarify": "no measurable target - add baseline, target and time window"
+    },
+    {
+      "ref": "G-010",
+      "rule": "open-question",
+      "title": "Open question",
+      "severity": "blocker",
+      "itemId": "FR-010",
+      "line": 119,
+      "message": "Open question: \"Should reminder emails be sent once or twice, and on which days?\"",
+      "suggestion": "Answer it in the PRD (and delete it from Open Questions) before handing off to an agent.",
+      "excerpt": "Should reminder emails be sent once or twice, and on which d",
+      "related": [],
+      "clarify": "open question: Should reminder emails be sent once or twice, and on which days?"
+    },
+    {
+      "ref": "G-011",
+      "rule": "open-question",
+      "title": "Open question",
+      "severity": "blocker",
+      "itemId": "FR-015",
+      "line": 120,
+      "message": "Open question: \"Do invited Viewers count toward billed seats?\"",
+      "suggestion": "Answer it in the PRD (and delete it from Open Questions) before handing off to an agent.",
+      "excerpt": "Do invited Viewers count toward billed seats?",
+      "related": [],
+      "clarify": "open question: Do invited Viewers count toward billed seats?"
+    },
+    {
+      "ref": "G-012",
+      "rule": "open-question",
+      "title": "Open question",
+      "severity": "blocker",
+      "itemId": "FR-019",
+      "line": 121,
+      "message": "Open question: \"What happens to an invite if the inviting admin is removed from the workspace?\"",
+      "suggestion": "Answer it in the PRD (and delete it from Open Questions) before handing off to an agent.",
+      "excerpt": "What happens to an invite if the inviting admin is removed f",
+      "related": [],
+      "clarify": "open question: What happens to an invite if the inviting admin is removed from the workspace?"
+    },
+    {
+      "ref": "G-013",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-001",
+      "line": 61,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-014",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-002",
+      "line": 62,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-015",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-003",
+      "line": 63,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-016",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-004",
+      "line": 64,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-017",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-005",
+      "line": 65,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-018",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-007",
+      "line": 67,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-019",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-009",
+      "line": 69,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-020",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-010",
+      "line": 70,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-021",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-011",
+      "line": 74,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-022",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-012",
+      "line": 75,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-023",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-013",
+      "line": 76,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-024",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-014",
+      "line": 77,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-025",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-015",
+      "line": 78,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-026",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-016",
+      "line": 82,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-027",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-017",
+      "line": 83,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-028",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-018",
+      "line": 84,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-029",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-019",
+      "line": 85,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-030",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-020",
+      "line": 86,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-031",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-021",
+      "line": 87,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-032",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-022",
+      "line": 88,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-033",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-023",
+      "line": 92,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-034",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-024",
+      "line": 93,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-035",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-026",
+      "line": 98,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-036",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-027",
+      "line": 99,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    },
+    {
+      "ref": "G-037",
+      "rule": "no-acceptance-criteria",
+      "title": "No acceptance criteria",
+      "severity": "warning",
+      "itemId": "FR-028",
+      "line": 100,
+      "message": "No acceptance criteria in the PRD; the scenario was derived from the requirement text.",
+      "suggestion": "Add at least one Given/When/Then example, including the failure case.",
+      "excerpt": "",
+      "related": [],
+      "clarify": "acceptance criteria not provided - confirm the derived scenario"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FR-001",
+      "status": "ready",
+      "line": 61,
+      "text": "Admins can invite teammates by entering one or more email addresses (max 20 per batch).",
+      "ears": "THE SYSTEM SHALL allow admins to invite teammates by entering one or more email addresses (max 20 per batch).",
+      "pattern": "ubiquitous",
+      "name": "Invite Teammates",
+      "capability": "invite-flow",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [
+        "US1"
+      ],
+      "scenarios": [
+        {
+          "name": "Invite Teammates",
+          "given": "",
+          "when": "admins invite teammates by entering one or more email addresses (max 20 per batch)",
+          "then": "the system permits the action",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-013"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-002",
+      "status": "ready",
+      "line": 62,
+      "text": "Admins can choose the role (Admin, Editor or Viewer) for each invite before sending. Default role is Editor.",
+      "ears": "THE SYSTEM SHALL allow admins to choose the role (Admin, Editor or Viewer) for each invite before sending and ensure that default role is Editor.",
+      "pattern": "ubiquitous",
+      "name": "Choose the Role",
+      "capability": "invite-flow",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [],
+      "scenarios": [
+        {
+          "name": "Choose the Role",
+          "given": "",
+          "when": "admins choose the role (Admin, Editor or Viewer) for each invite before sending",
+          "then": "default role is Editor",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-014"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-003",
+      "status": "ready",
+      "line": 63,
+      "text": "The system must validate email addresses before sending and highlight invalid ones inline.",
+      "ears": "THE SYSTEM SHALL validate email addresses before sending and highlight invalid ones inline.",
+      "pattern": "ubiquitous",
+      "name": "Validate Email Addresses Before Sending",
+      "capability": "invite-flow",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [],
+      "scenarios": [
+        {
+          "name": "Validate Email Addresses Before Sending",
+          "given": "",
+          "when": "the behaviour is exercised",
+          "then": "the system validates email addresses before sending and highlight invalid ones inline",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-015"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-004",
+      "status": "ready",
+      "line": 64,
+      "text": "When an invite is sent, the invitee receives an email containing a unique invite link.",
+      "ears": "WHEN an invite is sent, THE SYSTEM SHALL ensure that the invitee receives an email containing a unique invite link.",
+      "pattern": "event",
+      "name": "The Invitee Receives an Email",
+      "capability": "invite-flow",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [],
+      "scenarios": [
+        {
+          "name": "The Invitee Receives an Email",
+          "given": "",
+          "when": "an invite is sent",
+          "then": "the invitee receives an email containing a unique invite link",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-016"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-005",
+      "status": "blocked",
+      "line": 65,
+      "text": "Invite links must expire after 7 days.",
+      "ears": "THE SYSTEM SHALL ensure that invite links expire after 7 days.",
+      "pattern": "ubiquitous",
+      "name": "Invite Links Expire After 7 Days",
+      "capability": "invite-flow",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [],
+      "scenarios": [
+        {
+          "name": "Invite Links Expire After 7 Days",
+          "given": "",
+          "when": "the behaviour is exercised",
+          "then": "invite links expire after 7 days",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-003",
+        "G-017"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-006",
+      "status": "ready",
+      "line": 66,
+      "text": "If an invite link has expired, the invitee sees an expiry page with a \"Request a new invite\" button.",
+      "ears": "IF an invite link has expired, THEN THE SYSTEM SHALL ensure that the invitee sees an expiry page with a \"Request a new invite\" button.",
+      "pattern": "unwanted",
+      "name": "The Invitee Sees an Expiry Page",
+      "capability": "invite-flow",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [
+        "US3"
+      ],
+      "scenarios": [
+        {
+          "name": "I Open the Link",
+          "given": "the invite has expired",
+          "when": "I open the link",
+          "then": "I see an \"invite expired\" page with a button to request a new invite",
+          "derived": false,
+          "line": 47
+        }
+      ],
+      "findings": [],
+      "llm": null
+    },
+    {
+      "id": "FR-007",
+      "status": "ready",
+      "line": 67,
+      "text": "When an invitee accepts an invite, the system adds them to the workspace with the selected role.",
+      "ears": "WHEN an invitee accepts an invite, THE SYSTEM SHALL add them to the workspace with the selected role.",
+      "pattern": "event",
+      "name": "Add Them to the Workspace",
+      "capability": "invite-flow",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [
+        "US2"
+      ],
+      "scenarios": [
+        {
+          "name": "Add Them to the Workspace",
+          "given": "",
+          "when": "an invitee accepts an invite",
+          "then": "the system adds them to the workspace with the selected role",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-018"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-008",
+      "status": "ready",
+      "line": 68,
+      "text": "Invitees without an account must be able to sign up from the invite link without re-entering their email.",
+      "ears": "THE SYSTEM SHALL allow invitees without an account to sign up from the invite link without re-entering their email.",
+      "pattern": "ubiquitous",
+      "name": "Sign Up",
+      "capability": "invite-flow",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [
+        "US2"
+      ],
+      "scenarios": [
+        {
+          "name": "I Open a Valid Invite Link",
+          "given": "I have no account",
+          "when": "I open a valid invite link",
+          "then": "I can sign up and land in the workspace with the invited role",
+          "derived": false,
+          "line": 46
+        }
+      ],
+      "findings": [],
+      "llm": null
+    },
+    {
+      "id": "FR-009",
+      "status": "blocked",
+      "line": 69,
+      "text": "The invite flow should be intuitive and fast.",
+      "ears": "THE SYSTEM SHALL ensure that the invite flow is intuitive and fast.",
+      "pattern": "ubiquitous",
+      "name": "The Invite Flow Is Intuitive",
+      "capability": "invite-flow",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [],
+      "scenarios": [
+        {
+          "name": "The Invite Flow Is Intuitive",
+          "given": "",
+          "when": "the behaviour is exercised",
+          "then": "the invite flow is intuitive and fast",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-001",
+        "G-019"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-010",
+      "status": "blocked",
+      "line": 70,
+      "text": "Send reminder emails to pending invitees.",
+      "ears": "THE SYSTEM SHALL send reminder emails to pending invitees.",
+      "pattern": "ubiquitous",
+      "name": "Send Reminder Emails to Pending Invitees",
+      "capability": "invite-flow",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [
+        "US1"
+      ],
+      "scenarios": [
+        {
+          "name": "Send Reminder Emails to Pending Invitees",
+          "given": "",
+          "when": "the behaviour is exercised",
+          "then": "the system sends reminder emails to pending invitees",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-002",
+        "G-010",
+        "G-020"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-011",
+      "status": "ready",
+      "line": 74,
+      "text": "Admins see a list of pending invites showing email, role, invited by, and sent date.",
+      "ears": "THE SYSTEM SHALL allow admins to see a list of pending invites showing email, role, invited by, and sent date.",
+      "pattern": "ubiquitous",
+      "name": "See a List of Pending Invites",
+      "capability": "pending-invites",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [
+        "US3"
+      ],
+      "scenarios": [
+        {
+          "name": "See a List of Pending Invites",
+          "given": "",
+          "when": "admins see a list of pending invites showing email, role, invited by, and sent date",
+          "then": "the system permits the action",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-021"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-012",
+      "status": "blocked",
+      "line": 75,
+      "text": "Admins can resend a pending invite; resending resets the 14 days expiry window.",
+      "ears": "THE SYSTEM SHALL allow admins to resend a pending invite and ensure that resending resets the 14 days expiry window.",
+      "pattern": "ubiquitous",
+      "name": "Resend a Pending Invite",
+      "capability": "pending-invites",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [
+        "US3"
+      ],
+      "scenarios": [
+        {
+          "name": "Resend a Pending Invite",
+          "given": "",
+          "when": "admins resend a pending invite",
+          "then": "resending resets the 14 days expiry window",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-003",
+        "G-022"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-013",
+      "status": "blocked",
+      "line": 76,
+      "text": "Invites can be revoked.",
+      "ears": "THE SYSTEM SHALL ensure that invites can be revoked.",
+      "pattern": "ubiquitous",
+      "name": "Invites Can Be Revoked",
+      "capability": "pending-invites",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [
+        "US3"
+      ],
+      "scenarios": [
+        {
+          "name": "Invites Can Be Revoked",
+          "given": "",
+          "when": "the behaviour is exercised",
+          "then": "invites can be revoked",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-004",
+        "G-023"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-014",
+      "status": "blocked",
+      "line": 77,
+      "text": "When an invite is revoked, the invite link must stop working immediately.",
+      "ears": "WHEN an invite is revoked, THE SYSTEM SHALL ensure that the invite link stops working immediately.",
+      "pattern": "event",
+      "name": "The Invite Link Stops Working Immediately",
+      "capability": "pending-invites",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [
+        "US3"
+      ],
+      "scenarios": [
+        {
+          "name": "The Invite Link Stops Working Immediately",
+          "given": "",
+          "when": "an invite is revoked",
+          "then": "the invite link stops working immediately",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-005",
+        "G-024"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-015",
+      "status": "blocked",
+      "line": 78,
+      "text": "Pending invites count toward the Seat Limit.",
+      "ears": "THE SYSTEM SHALL ensure that pending invites count toward the Seat Limit.",
+      "pattern": "ubiquitous",
+      "name": "Pending Invites Count Toward the Seat Limit",
+      "capability": "pending-invites",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [
+        "US3"
+      ],
+      "scenarios": [
+        {
+          "name": "Pending Invites Count Toward the Seat Limit",
+          "given": "",
+          "when": "the behaviour is exercised",
+          "then": "pending invites count toward the Seat Limit",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-006",
+        "G-011",
+        "G-025"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-016",
+      "status": "ready",
+      "line": 82,
+      "text": "Viewers cannot create, edit or delete boards.",
+      "ears": "THE SYSTEM SHALL not allow viewers to create, edit or delete boards.",
+      "pattern": "ubiquitous",
+      "name": "Viewers Cannot Create",
+      "capability": "roles-and-permissions",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [],
+      "scenarios": [
+        {
+          "name": "Viewers Cannot Create",
+          "given": "",
+          "when": "the behaviour is exercised",
+          "then": "the system does not allow viewers to create, edit or delete boards",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-026"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-017",
+      "status": "ready",
+      "line": 83,
+      "text": "Editors can create and edit boards but cannot manage members or billing.",
+      "ears": "THE SYSTEM SHALL allow editors to create and edit boards and not allow editors to manage members or billing.",
+      "pattern": "ubiquitous",
+      "name": "Create",
+      "capability": "roles-and-permissions",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [
+        "US4"
+      ],
+      "scenarios": [
+        {
+          "name": "Create",
+          "given": "",
+          "when": "editors create and edit boards and not allow editors to manage members or billing",
+          "then": "the system permits the action",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-027"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-018",
+      "status": "ready",
+      "line": 84,
+      "text": "Admins can change any member's role from the Members page.",
+      "ears": "THE SYSTEM SHALL allow admins to change any member's role from the Members page.",
+      "pattern": "ubiquitous",
+      "name": "Change Any Member's Role",
+      "capability": "roles-and-permissions",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [
+        "US4"
+      ],
+      "scenarios": [
+        {
+          "name": "Change Any Member's Role",
+          "given": "",
+          "when": "admins change any member's role from the Members page",
+          "then": "the system permits the action",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-028"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-019",
+      "status": "blocked",
+      "line": 85,
+      "text": "A workspace must always have at least one Admin; the last Admin cannot be demoted or removed.",
+      "ears": "THE SYSTEM SHALL ensure that a workspace always has at least one Admin and not allow the last Admin to be demoted or removed.",
+      "pattern": "ubiquitous",
+      "name": "A Workspace Always Has at Least One",
+      "capability": "roles-and-permissions",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [],
+      "scenarios": [
+        {
+          "name": "A Workspace Always Has at Least One",
+          "given": "",
+          "when": "the behaviour is exercised",
+          "then": "a workspace always has at least one Admin and not allow the last Admin to be demoted or removed",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-012",
+        "G-029"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-020",
+      "status": "ready",
+      "line": 86,
+      "text": "While a member's role change is being saved, the Members page must show a pending state for that row.",
+      "ears": "WHILE a member's role change is being saved, THE SYSTEM SHALL ensure that the Members page shows a pending state for that row.",
+      "pattern": "state",
+      "name": "The Members Page Shows a Pending State",
+      "capability": "roles-and-permissions",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [],
+      "scenarios": [
+        {
+          "name": "The Members Page Shows a Pending State",
+          "given": "",
+          "when": "a member's role change is being saved",
+          "then": "the Members page shows a pending state for that row",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-030"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-021",
+      "status": "ready",
+      "line": 87,
+      "text": "Where the workspace is on the Enterprise plan, admins can require that invitees use an email address from an approved domain.",
+      "ears": "WHERE the workspace is on the Enterprise plan, THE SYSTEM SHALL allow admins to require that invitees use an email address from an approved domain.",
+      "pattern": "optional",
+      "name": "Require That Invitees Use an Email Address",
+      "capability": "roles-and-permissions",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [
+        "US1"
+      ],
+      "scenarios": [
+        {
+          "name": "Require That Invitees Use an Email Address",
+          "given": "",
+          "when": "the workspace is on the Enterprise plan",
+          "then": "the system allows admins to require that invitees use an email address from an approved domain",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-031"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-022",
+      "status": "blocked",
+      "line": 88,
+      "text": "Admins should be able to sign in invitees with SSO.",
+      "ears": "THE SYSTEM SHALL allow admins to sign in invitees with SSO.",
+      "pattern": "ubiquitous",
+      "name": "Sign in Invitees",
+      "capability": "roles-and-permissions",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [],
+      "scenarios": [
+        {
+          "name": "Sign in Invitees",
+          "given": "",
+          "when": "admins sign in invitees with SSO",
+          "then": "the system permits the action",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-007",
+        "G-032"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-023",
+      "status": "ready",
+      "line": 92,
+      "text": "When an invitee joins, notify the admin who sent the invite.",
+      "ears": "WHEN an invitee joins, THE SYSTEM SHALL notify the admin who sent the invite.",
+      "pattern": "event",
+      "name": "Notify the Admin Who Sent the Invite",
+      "capability": "notifications",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [
+        "US3"
+      ],
+      "scenarios": [
+        {
+          "name": "Notify the Admin Who Sent the Invite",
+          "given": "",
+          "when": "an invitee joins",
+          "then": "the system notifies the admin who sent the invite",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-033"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-024",
+      "status": "blocked",
+      "line": 93,
+      "text": "Notification preferences for invite events: TBD.",
+      "ears": "THE SYSTEM SHALL provide notification preferences for invite events: TBD.",
+      "pattern": "ubiquitous",
+      "name": "Notification Preferences",
+      "capability": "notifications",
+      "category": "functional",
+      "priority": null,
+      "storyIds": [],
+      "scenarios": [
+        {
+          "name": "Notification Preferences",
+          "given": "",
+          "when": "the behaviour is exercised",
+          "then": "the system provides notification preferences for invite events: TBD",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-008",
+        "G-034"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-025",
+      "status": "ready",
+      "line": 97,
+      "text": "The invite email must be sent within 60 seconds of the admin clicking Send.",
+      "ears": "THE SYSTEM SHALL ensure that the invite email is sent within 60 seconds of the admin clicking Send.",
+      "pattern": "ubiquitous",
+      "name": "The Invite Email Is Sent Within 60",
+      "capability": "non-functional",
+      "category": "non-functional",
+      "priority": null,
+      "storyIds": [],
+      "scenarios": [
+        {
+          "name": "I Enter Up to 20 Valid Email",
+          "given": "I am a workspace admin",
+          "when": "I enter up to 20 valid email addresses and click Send",
+          "then": "each address receives an invite email within 1 minute",
+          "derived": false,
+          "line": 38
+        }
+      ],
+      "findings": [],
+      "llm": null
+    },
+    {
+      "id": "FR-026",
+      "status": "ready",
+      "line": 98,
+      "text": "The system must not send more than 100 invites per workspace per day.",
+      "ears": "THE SYSTEM SHALL not send more than 100 invites per workspace per day.",
+      "pattern": "ubiquitous",
+      "name": "Do Not Send More Than 100 Invites",
+      "capability": "non-functional",
+      "category": "non-functional",
+      "priority": null,
+      "storyIds": [
+        "US1"
+      ],
+      "scenarios": [
+        {
+          "name": "Do Not Send More Than 100 Invites",
+          "given": "",
+          "when": "the behaviour is exercised",
+          "then": "the system does not send more than 100 invites per workspace per day",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-035"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-027",
+      "status": "ready",
+      "line": 99,
+      "text": "All invite actions (sent, resent, revoked, accepted, role changed) must be recorded in the audit log with actor and timestamp.",
+      "ears": "THE SYSTEM SHALL ensure that all invite actions (sent, resent, revoked, accepted, role changed) are recorded in the audit log with actor and timestamp.",
+      "pattern": "ubiquitous",
+      "name": "All Invite Actions",
+      "capability": "non-functional",
+      "category": "non-functional",
+      "priority": null,
+      "storyIds": [],
+      "scenarios": [
+        {
+          "name": "All Invite Actions",
+          "given": "",
+          "when": "the behaviour is exercised",
+          "then": "all invite actions (sent, resent, revoked, accepted, role changed) are recorded in the audit log with actor and timestamp",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-036"
+      ],
+      "llm": null
+    },
+    {
+      "id": "FR-028",
+      "status": "ready",
+      "line": 100,
+      "text": "The members page must be accessible (WCAG 2.2 AA).",
+      "ears": "THE SYSTEM SHALL ensure that the members page is accessible (WCAG 2.2 AA).",
+      "pattern": "ubiquitous",
+      "name": "The Members Page Is Accessible",
+      "capability": "non-functional",
+      "category": "non-functional",
+      "priority": null,
+      "storyIds": [],
+      "scenarios": [
+        {
+          "name": "The Members Page Is Accessible",
+          "given": "",
+          "when": "the behaviour is exercised",
+          "then": "the members page is accessible (WCAG 2.2 AA)",
+          "derived": true
+        }
+      ],
+      "findings": [
+        "G-037"
+      ],
+      "llm": null
+    }
+  ],
+  "stories": [
+    {
+      "id": "US1",
+      "title": "Invite teammates by email",
+      "priority": "P1",
+      "line": 35,
+      "text": "As a workspace admin, I want to invite teammates by email so that my whole team works in one workspace.",
+      "requirementIds": [
+        "FR-001",
+        "FR-010",
+        "FR-021",
+        "FR-026"
+      ]
+    },
+    {
+      "id": "US2",
+      "title": "Accept an invite",
+      "priority": "P1",
+      "line": 43,
+      "text": "As an invitee, I want to join the workspace from the invite email so that I can start collaborating without asking for help.",
+      "requirementIds": [
+        "FR-007",
+        "FR-008"
+      ]
+    },
+    {
+      "id": "US3",
+      "title": "Manage pending invites",
+      "priority": "P2",
+      "line": 51,
+      "text": "As a workspace admin, I want to see and manage pending invites so that I know who still has to join.",
+      "requirementIds": [
+        "FR-006",
+        "FR-011",
+        "FR-012",
+        "FR-013",
+        "FR-014",
+        "FR-015",
+        "FR-023"
+      ]
+    },
+    {
+      "id": "US4",
+      "title": "Control what members can do",
+      "priority": "P2",
+      "line": 55,
+      "text": "As a workspace admin, I want to assign roles so that contractors can view boards without editing them.",
+      "requirementIds": [
+        "FR-017",
+        "FR-018"
+      ]
+    }
+  ],
+  "successCriteria": [
+    {
+      "id": "SC-001",
+      "status": "ready",
+      "line": 104,
+      "text": "Share of new workspaces with 2+ active members within 14 days: from 41% to 60%.",
+      "findings": []
+    },
+    {
+      "id": "SC-002",
+      "status": "ready",
+      "line": 105,
+      "text": "\"How do I add my team?\" support tickets: down 50% within one quarter of launch.",
+      "findings": []
+    },
+    {
+      "id": "SC-003",
+      "status": "ready",
+      "line": 106,
+      "text": "Invite acceptance rate of at least 55% within 7 days of sending.",
+      "findings": []
+    },
+    {
+      "id": "SC-004",
+      "status": "blocked",
+      "line": 107,
+      "text": "Improve team satisfaction with collaboration.",
+      "findings": [
+        "G-009"
+      ]
+    }
+  ]
+}

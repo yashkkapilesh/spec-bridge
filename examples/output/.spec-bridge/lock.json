@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "tool": "spec-bridge",
+  "toolVersion": "0.1.0",
+  "sources": {
+    "../prd-team-invites.md": {
+      "sourceHash": "8c1abf1f7b12441f",
+      "generatedAt": "2026-12-05",
+      "target": "both",
+      "featureNumber": 1,
+      "slug": "team-invites-and-roles",
+      "changeId": "add-team-invites-and-roles",
+      "name": null,
+      "strict": false,
+      "items": {
+        "FR-001": {
+          "kind": "FR",
+          "hash": "74f51adf2c816072",
+          "text": "Admins can invite teammates by entering one or more email addresses (max 20 per batch).",
+          "lines": [
+            61,
+            61
+          ]
+        },
+        "FR-002": {
+          "kind": "FR",
+          "hash": "78d7173b6fe74073",
+          "text": "Admins can choose the role (Admin, Editor or Viewer) for each invite before sending. Default role is Editor.",
+          "lines": [
+            62,
+            62
+          ]
+        },
+        "FR-003": {
+          "kind": "FR",
+          "hash": "83d9550e14698696",
+          "text": "The system must validate email addresses before sending and highlight invalid ones inline.",
+          "lines": [
+            63,
+            63
+          ]
+        },
+        "FR-004": {
+          "kind": "FR",
+          "hash": "51827683a6f862fa",
+          "text": "When an invite is sent, the invitee receives an email containing a unique invite link.",
+          "lines": [
+            64,
+            64
+          ]
+        },
+        "FR-005": {
+          "kind": "FR",
+          "hash": "4868072f8922e0e7",
+          "text": "Invite links must expire after 7 days.",
+          "lines": [
+            65,
+            65
+          ]
+        },
+        "FR-006": {
+          "kind": "FR",
+          "hash": "2320af59a354dfaf",
+          "text": "If an invite link has expired, the invitee sees an expiry page with a \"Request a new invite\" button.",
+          "lines": [
+            66,
+            66
+          ]
+        },
+        "FR-007": {
+          "kind": "FR",
+          "hash": "fa1c29882a36c7ef",
+          "text": "When an invitee accepts an invite, the system adds them to the workspace with the selected role.",
+          "lines": [
+            67,
+            67
+          ]
+        },
+        "FR-008": {
+          "kind": "FR",
+          "hash": "d48838d31a6a427b",
+          "text": "Invitees without an account must be able to sign up from the invite link without re-entering their email.",
+          "lines": [
+            68,
+            68
+          ]
+        },
+        "FR-009": {
+          "kind": "FR",
+          "hash": "6ce096c83d07b9d3",
+          "text": "The invite flow should be intuitive and fast.",
+          "lines": [
+            69,
+            69
+          ]
+        },
+        "FR-010": {
+          "kind": "FR",
+          "hash": "83a16ee83e010308",
+          "text": "Send reminder emails to pending invitees.",
+          "lines": [
+            70,
+            70
+          ]
+        },
+        "FR-011": {
+          "kind": "FR",
+          "hash": "351f05c0cb532b79",
+          "text": "Admins see a list of pending invites showing email, role, invited by, and sent date.",
+          "lines": [
+            74,
+            74
+          ]
+        },
+        "FR-012": {
+          "kind": "FR",
+          "hash": "5fadacfc50f0ac82",
+          "text": "Admins can resend a pending invite; resending resets the 14 days expiry window.",
+          "lines": [
+            75,
+            75
+          ]
+        },
+        "FR-013": {
+          "kind": "FR",
+          "hash": "e4f490c99364d303",
+          "text": "Invites can be revoked.",
+          "lines": [
+            76,
+            76
+          ]
+        },
+        "FR-014": {
+          "kind": "FR",
+          "hash": "b11c5e0b181ef121",
+          "text": "When an invite is revoked, the invite link must stop working immediately.",
+          "lines": [
+            77,
+            77
+          ]
+        },
+        "FR-015": {
+          "kind": "FR",
+          "hash": "1b9f9ba156e893c2",
+          "text": "Pending invites count toward the Seat Limit.",
+          "lines": [
+            78,
+            78
+          ]
+        },
+        "FR-016": {
+          "kind": "FR",
+          "hash": "fe2c2f7d3bdba351",
+          "text": "Viewers cannot create, edit or delete boards.",
+          "lines": [
+            82,
+            82
+          ]
+        },
+        "FR-017": {
+          "kind": "FR",
+          "hash": "48bc58063c11dbb8",
+          "text": "Editors can create and edit boards but cannot manage members or billing.",
+          "lines": [
+            83,
+            83
+          ]
+        },
+        "FR-018": {
+          "kind": "FR",
+          "hash": "a6ac76cfb004df7a",
+          "text": "Admins can change any member's role from the Members page.",
+          "lines": [
+            84,
+            84
+          ]
+        },
+        "FR-019": {
+          "kind": "FR",
+          "hash": "851a60fdd19e0ab8",
+          "text": "A workspace must always have at least one Admin; the last Admin cannot be demoted or removed.",
+          "lines": [
+            85,
+            85
+          ]
+        },
+        "FR-020": {
+          "kind": "FR",
+          "hash": "75ca5ed08bf534c0",
+          "text": "While a member's role change is being saved, the Members page must show a pending state for that row.",
+          "lines": [
+            86,
+            86
+          ]
+        },
+        "FR-021": {
+          "kind": "FR",
+          "hash": "0a25675b0b517dc2",
+          "text": "Where the workspace is on the Enterprise plan, admins can require that invitees use an email address from an approved domain.",
+          "lines": [
+            87,
+            87
+          ]
+        },
+        "FR-022": {
+          "kind": "FR",
+          "hash": "8f4b3f106d00754c",
+          "text": "Admins should be able to sign in invitees with SSO.",
+          "lines": [
+            88,
+            88
+          ]
+        },
+        "FR-023": {
+          "kind": "FR",
+          "hash": "dd05437647c98f46",
+          "text": "When an invitee joins, notify the admin who sent the invite.",
+          "lines": [
+            92,
+            92
+          ]
+        },
+        "FR-024": {
+          "kind": "FR",
+          "hash": "7df839da4b149a8e",
+          "text": "Notification preferences for invite events: TBD.",
+          "lines": [
+            93,
+            93
+          ]
+        },
+        "FR-025": {
+          "kind": "FR",
+          "hash": "a7f43824cf78e02b",
+          "text": "The invite email must be sent within 60 seconds of the admin clicking Send.",
+          "lines": [
+            97,
+            97
+          ]
+        },
+        "FR-026": {
+          "kind": "FR",
+          "hash": "c0f3daaeaf5f86f1",
+          "text": "The system must not send more than 100 invites per workspace per day.",
+          "lines": [
+            98,
+            98
+          ]
+        },
+        "FR-027": {
+          "kind": "FR",
+          "hash": "1b8bf7f68a45759d",
+          "text": "All invite actions (sent, resent, revoked, accepted, role changed) must be recorded in the audit log with actor and timestamp.",
+          "lines": [
+            99,
+            99
+          ]
+        },
+        "FR-028": {
+          "kind": "FR",
+          "hash": "bedbb76fe1ade9d8",
+          "text": "The members page must be accessible (WCAG 2.2 AA).",
+          "lines": [
+            100,
+            100
+          ]
+        },
+        "US1": {
+          "kind": "US",
+          "hash": "a0da4ac8c51e81be",
+          "text": "As a workspace admin, I want to invite teammates by email so that my whole team works in one workspace.",
+          "lines": [
+            35,
+            35
+          ]
+        },
+        "US2": {
+          "kind": "US",
+          "hash": "a77735ad1c64fccc",
+          "text": "As an invitee, I want to join the workspace from the invite email so that I can start collaborating without asking for help.",
+          "lines": [
+            43,
+            43
+          ]
+        },
+        "US3": {
+          "kind": "US",
+          "hash": "3a7b1b415a813c14",
+          "text": "As a workspace admin, I want to see and manage pending invites so that I know who still has to join.",
+          "lines": [
+            51,
+            51
+          ]
+        },
+        "US4": {
+          "kind": "US",
+          "hash": "9729037691154593",
+          "text": "As a workspace admin, I want to assign roles so that contractors can view boards without editing them.",
+          "lines": [
+            55,
+            55
+          ]
+        },
+        "SC-001": {
+          "kind": "SC",
+          "hash": "ee789dc6535b97b2",
+          "text": "Share of new workspaces with 2+ active members within 14 days: from 41% to 60%.",
+          "lines": [
+            104,
+            104
+          ]
+        },
+        "SC-002": {
+          "kind": "SC",
+          "hash": "5800358476ad5e08",
+          "text": "\"How do I add my team?\" support tickets: down 50% within one quarter of launch.",
+          "lines": [
+            105,
+            105
+          ]
+        },
+        "SC-003": {
+          "kind": "SC",
+          "hash": "6511af5ecfa7b4d6",
+          "text": "Invite acceptance rate of at least 55% within 7 days of sending.",
+          "lines": [
+            106,
+            106
+          ]
+        },
+        "SC-004": {
+          "kind": "SC",
+          "hash": "026e1f101bbd5779",
+          "text": "Improve team satisfaction with collaboration.",
+          "lines": [
+            107,
+            107
+          ]
+        }
+      },
+      "files": {
+        "specs/001-team-invites-and-roles/spec.md": {
+          "blocks": {
+            "gap-summary": "ab1a9347fe4c9b72",
+            "US1": "df5fad7f2f2b4213",
+            "US2": "7bf35fc3f45b9411",
+            "US3": "ac1046146c9ac6a8",
+            "US4": "33bbfa0c49aff639",
+            "edge-cases": "102622aa9fbf7279",
+            "FR-001": "b525d0c1a640eb2f",
+            "FR-002": "092dfd440694500c",
+            "FR-003": "899791c492fa1dcc",
+            "FR-004": "22b4a514672dcb1c",
+            "FR-005": "92e55ed222e6ccf7",
+            "FR-006": "1f5aca2b41a33f63",
+            "FR-007": "c025f941883acaff",
+            "FR-008": "a145d47565b71404",
+            "FR-009": "ebf10deb132d2b71",
+            "FR-010": "11dd71f5b936555d",
+            "FR-011": "87292c6036ca2071",
+            "FR-012": "988b4d3e49413880",
+            "FR-013": "0bae5793efc5bb61",
+            "FR-014": "9c3e376d7a8f1e0f",
+            "FR-015": "8d28560dd3f559ad",
+            "FR-016": "e2c4c71b2af6e76c",
+            "FR-017": "557b6ae30eebf9c3",
+            "FR-018": "5269a7a0dc80ed50",
+            "FR-019": "8156af647334d26d",
+            "FR-020": "29641ee1b3360964",
+            "FR-021": "560a321ce432925b",
+            "FR-022": "d5fd53834bb02ebb",
+            "FR-023": "2391cfb6852f92dc",
+            "FR-024": "884777a40680624a",
+            "FR-025": "d2da34332076bedb",
+            "FR-026": "0dbf07e2aa75d773",
+            "FR-027": "46022dfb3a7eee1e",
+            "FR-028": "377134e31ec0ffd6",
+            "entities": "45ca367b8bdccee8",
+            "SC-001": "2038a5788c425d45",
+            "SC-002": "63c50a45b3f2f35f",
+            "SC-003": "0e2884e7a7fbe577",
+            "SC-004": "f3627a9f0ad81f3c",
+            "assumptions": "d4bf68afd606cb09",
+            "open-questions": "8cee0e75180cb593",
+            "checklist": "a25b4c67ee55f701"
+          }
+        },
+        "openspec/changes/add-team-invites-and-roles/proposal.md": {
+          "blocks": {
+            "proposal-why": "c393332e247c68de",
+            "proposal-what": "62f215cf327d3d73",
+            "proposal-impact": "c149dd9c9dd172f9"
+          }
+        },
+        "openspec/changes/add-team-invites-and-roles/tasks.md": {
+          "blocks": {
+            "tasks-blockers": "0d0d1a8e8e87a62a",
+            "tasks-invite-flow": "1eb775033b8febba",
+            "tasks-pending-invites": "5da9c4881c6f5fa0",
+            "tasks-roles-and-permissions": "cc4942b908a11bad",
+            "tasks-notifications": "41bed39490a2a0e9",
+            "tasks-non-functional": "5771a58a38450d31",
+            "tasks-verify": "9b8d4a1fc6e37571"
+          }
+        },
+        "openspec/changes/add-team-invites-and-roles/specs/invite-flow/spec.md": {
+          "blocks": {
+            "FR-001": "8075dbd1f9b3cfe7",
+            "FR-002": "522891c9c755f4b5",
+            "FR-003": "f16cb08b164b2209",
+            "FR-004": "cbdee9a836d97d0f",
+            "FR-005": "aa8d16f002a17e93",
+            "FR-006": "e83230786ab75f4e",
+            "FR-007": "f371eb250d45ee3c",
+            "FR-008": "a902b8a03d9377da",
+            "FR-009": "e32d0113fb03f16a",
+            "FR-010": "f6f2aaf205d7b4d6"
+          }
+        },
+        "openspec/changes/add-team-invites-and-roles/specs/pending-invites/spec.md": {
+          "blocks": {
+            "FR-011": "5a22464e41723b1f",
+            "FR-012": "a6f000e443d0a89f",
+            "FR-013": "cc5ead12a8192774",
+            "FR-014": "e840796c37342f86",
+            "FR-015": "ee6fbea800162309"
+          }
+        },
+        "openspec/changes/add-team-invites-and-roles/specs/roles-and-permissions/spec.md": {
+          "blocks": {
+            "FR-016": "498a139e358d6b52",
+            "FR-017": "4ad87305354243a4",
+            "FR-018": "0a003a2520f6e878",
+            "FR-019": "e6bc69eb845f89d6",
+            "FR-020": "2b738bbda35c36e1",
+            "FR-021": "679c18eeb1185805",
+            "FR-022": "799b948db14ca54a"
+          }
+        },
+        "openspec/changes/add-team-invites-and-roles/specs/notifications/spec.md": {
+          "blocks": {
+            "FR-023": "478165f5b9e547db",
+            "FR-024": "efbbd59be5ff0189"
+          }
+        },
+        "openspec/changes/add-team-invites-and-roles/specs/non-functional/spec.md": {
+          "blocks": {
+            "FR-025": "3a6bd76a63a9e09d",
+            "FR-026": "f4cfb71aa76b736a",
+            "FR-027": "c737cc31cfe2be43",
+            "FR-028": "a95f5a6f6a7c26b3"
+          }
+        }
+      }
+    }
+  }
+}
