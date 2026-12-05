@@ -167,9 +167,9 @@ async function cmdConvert(io, a) {
   if (str(a, 'report-dir')) writeReports(resolve(io.cwd, /** @type {string} */ (str(a, 'report-dir'))), model, source);
   io.out(toTerminal(model, source, { color: io.color, verbose: !!a.flags.verbose }));
   io.out('');
-  io.out(`Wrote ${files.length} file(s) to ${relPosix(io.cwd, outDir) || '.'}:`);
+  io.out(`Wrote ${files.length + 1} files to ${relPosix(io.cwd, outDir) || '.'}`);
   for (const f of files) io.out(`  ${f.path}`);
-  io.out(`  ${'.spec-bridge/lock.json'}`);
+  io.out('  .spec-bridge/lock.json');
   return 0;
 }
 
@@ -258,7 +258,7 @@ function cmdSync(io, a) {
   const res = sync(dir, { write: !!a.flags.write, prefer: /** @type {any} */ (prefer ?? null), config });
   const fmt = (str(a, 'format') ?? 'terminal').toLowerCase();
   if (fmt === 'json') io.out(JSON.stringify(res, null, 2));
-  else io.out(formatSync(res, { markdown: fmt === 'md' || fmt === 'markdown' }));
+  else io.out(formatSync(res, { markdown: fmt === 'md' || fmt === 'markdown', color: io.color }));
   if (res.errors.length) return 2;
   if (a.flags.write && res.conflicts) return 1;
   if (a.flags.check && (res.rows.length || res.prdChanges.length)) return 1;
@@ -276,8 +276,9 @@ function cmdEars(io, a) {
   if (a.flags.json || str(a, 'format') === 'json') io.out(JSON.stringify(results, null, 2));
   else {
     for (const r of results) {
-      io.out(`${r.agentReady ? '✔' : '✖'} [${r.pattern}] ${r.ears}`);
-      for (const f of r.findings) io.out(`    ${f.rule}: ${f.message}`);
+      io.out(`${r.ears}`);
+      io.out(`  ${r.agentReady ? 'agent-ready' : 'blocked'}, ${r.pattern} pattern`);
+      for (const f of r.findings) io.out(`  ${f.rule}: ${f.message}`);
     }
   }
   return 0;
@@ -320,17 +321,18 @@ export async function main(argv, o = {}) {
       case 'ears':
         return cmdEars(io, a);
       case 'demo': {
-        io.err('spec-bridge demo: bundled example PRD (fictional "Team Invites & Roles" feature). No API key, no network.\n');
+        io.err('Demo on the bundled example PRD, a fictional "Team Invites & Roles" feature.\nNo API key, no network.\n');
         const code = await cmdGaps(io, a, DEMO_PRD);
         if (str(a, 'out')) {
           const out = /** @type {string} */ (str(a, 'out'));
           const conv = parseArgs(['convert', DEMO_PRD, '--out', out, '--force', '--report-dir', join(out, 'report')]);
           return await cmdConvert({ ...io, out: () => {} }, conv).then((c) => {
-            io.out(`\nGenerated Spec Kit + OpenSpec files and reports in ${out}/`);
+            io.out(`\nWrote the Spec Kit and OpenSpec files, gap report and share card to ${out}/`);
             return c;
           });
         }
-        io.out('\nNext: spec-bridge demo --out ./demo-out   (writes Spec Kit + OpenSpec files, gap report and share card)');
+        io.out('\nNext  spec-bridge demo --out ./demo-out');
+        io.out('      writes the Spec Kit and OpenSpec files, the HTML gap report and the card');
         return code;
       }
       case 'mcp':

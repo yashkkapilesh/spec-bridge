@@ -1,8 +1,8 @@
 # spec-bridge
 
-**The PM's on-ramp to spec-driven development: compile your PRD into GitHub Spec Kit and OpenSpec specs with EARS acceptance criteria, and see exactly what a coding agent would trip on.** For product managers whose teams build with Claude Code, Codex, Cursor or Copilot.
+Compile a PRD into GitHub Spec Kit and OpenSpec specs with EARS acceptance criteria, and see exactly what a coding agent would trip on. For product managers whose teams build with Claude Code, Codex, Cursor or Copilot.
 
-> Your PRD → 18 agent-ready requirements, 12 blockers.
+![spec-bridge share card: 18 of 28 requirements are agent-ready, 12 blockers](examples/output/card.svg)
 
 [![CI](https://github.com/yashkkapilesh/spec-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/yashkkapilesh/spec-bridge/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -10,8 +10,9 @@
 ![Node >= 20](https://img.shields.io/badge/node-%3E%3D20-339933)
 ![zero dependencies](https://img.shields.io/badge/dependencies-0-success)
 
-<!-- Demo GIF: record with `vhs docs/demo.tape` (https://github.com/charmbracelet/vhs), then uncomment: -->
-<!-- ![spec-bridge demo](docs/demo.gif) -->
+The HTML gap report draws the PRD as an engineering sheet: sections flow into requirements, and requirements into agent-ready or blocked, each band one requirement wide ([open the example](examples/output/gap-report.html)).
+
+![spec-bridge HTML gap report for the example PRD](docs/gap-report.png)
 
 ## What's New
 
@@ -44,7 +45,7 @@ From source:
 ```bash
 git clone https://github.com/yashkkapilesh/spec-bridge && cd spec-bridge
 node bin/spec-bridge.js demo          # zero dependencies, so no npm install needed
-npm test                              # 68 tests, node --test
+npm test                              # 78 tests, node --test
 ```
 
 Keyless demo that also writes every artifact (specs, gap report HTML/MD/JSON, share card):
@@ -58,25 +59,43 @@ npx spec-bridge demo --out ./demo-out
 Real output of `npx spec-bridge demo` on [`examples/prd-team-invites.md`](examples/prd-team-invites.md) (a fictional "Team Invites & Roles" PRD):
 
 ```text
-spec-bridge · Team Invites & Roles (examples/prd-team-invites.md, markdown)
+spec-bridge  Team Invites & Roles
+examples/prd-team-invites.md, markdown
 
-  PRD → 18 agent-ready requirements, 12 blockers
-  28 requirements · 4 user stories · 4 success criteria · 28 scenarios · readiness 64%
-  █████████████░░░░░░░
+PRD → 18 agent-ready requirements, 12 blockers
+18 of 28 requirements are agent-ready (64%). 25 warnings, 28 scenarios, 4 user
+stories, 4 success criteria.
 
-Blockers (12)
-  ✖ FR-009   L69   vague-term                     "intuitive", "fast" is not measurable; an agent will guess what it means.
-    → Replace with a threshold or observable behaviour (e.g. "within 2 seconds at p95", "in at most 3 clicks").
-  ✖ FR-010   L70   missing-trigger                "reminder" implies something happens at a point in time, but no trigger or schedule is given.
-    → Add the trigger: "WHEN <event>" or a schedule ("3 days after the invite is sent, max 2 reminders").
-  ✖ FR-012   L75   conflicting-statements         Conflicts with FR-005 (line 65): 7 days vs 14 days.
-    → Pick one; delete or reword the other (FR-005: "Invite links must expire after 7 days.").
-  ✖ FR-013   L76   missing-actor                  Passive "can be revoked" hides who is allowed to do it; an agent will invent the permission model.
-    → State the actor: "<role> can revoke ..." and what happens for other roles.
-  ✖ FR-015   L78   undefined-entity               "Seat Limit" is used but never defined.
+  Section              Ready  Blocked
+  Invite flow              7        3   ███████░░░
+  Pending invites          1        4   █░░░░
+  Roles & permissions      5        2   █████░░
+  Notifications            1        1   █░
+  Non-functional           4        0   ████
+  ───────────────────────────────────
+  Total                   18       10   1 block = 1 requirement
+
+Blockers  12
+
+  Open question  3
+    FR-010  L119   Open question: "Should reminder emails be sent once or twice,
+                   and on which days?"
+                   Fix: Answer it in the PRD (and delete it from Open Questions)
+                   before handing off to an agent.
+    FR-015  L120   Open question: "Do invited Viewers count toward billed
+                   seats?"
+                   Fix: Answer it in the PRD (and delete it from Open Questions)
+                   before handing off to an agent.
+    FR-019  L121   Open question: "What happens to an invite if the inviting
+                   admin is removed from the workspace?"
+                   Fix: Answer it in the PRD (and delete it from Open Questions)
+                   before handing off to an agent.
+
   ...
-Warnings (25): no-acceptance-criteria ×25 (--verbose to list)
-EARS patterns: ubiquitous 21 · event 4 · unwanted 1 · state 1 · optional 1
+
+Warnings  25  No acceptance criteria 25. Add --verbose to list them.
+EARS          21 ubiquitous, 4 event-driven, 1 optional feature, 1 state-driven
+              and 1 unwanted behaviour.
 ```
 
 The generated Spec Kit requirement (from [`examples/output/specs/…/spec.md`](examples/output/specs/001-team-invites-and-roles/spec.md)):
@@ -107,22 +126,24 @@ THE SYSTEM SHALL ensure that invites can be revoked.
 Drift after the PM changes two lines and a developer edits FR-003 in the spec (`spec-bridge sync`):
 
 ```text
-PRD changes since last generation:
+6 drifted blocks, 36 in sync, 0 conflicts
 
-- FR-005 modified (line 65): Invite links must expire after 14 days.
-- FR-013 modified (line 76): Admins can revoke a pending invite.
+PRD changes since last generation
+  FR-005  modified  L65   Invite links must expire after 14 days.
+  FR-013  modified  L76   Admins can revoke a pending invite.
 
-File                                      Block        PRD side   Spec side  Action            Detail
-----------------------------------------  -----------  ---------  ---------  ----------------  -----------
-specs/001-team-invites-and-roles/spec.md  gap-summary  changed    unchanged  update (dry run)
-specs/001-team-invites-and-roles/spec.md  FR-003       unchanged  edited     keep-spec         PRD line 63
-specs/001-team-invites-and-roles/spec.md  FR-005       changed    unchanged  update (dry run)  PRD line 65
-specs/001-team-invites-and-roles/spec.md  FR-012       changed    unchanged  update (dry run)  PRD line 75
-specs/001-team-invites-and-roles/spec.md  FR-013       changed    unchanged  update (dry run)  PRD line 76
-specs/001-team-invites-and-roles/spec.md  checklist    changed    unchanged  update (dry run)
+specs/001-team-invites-and-roles/spec.md
+  gap-summary  PRD changed    update (dry run)
+  FR-003       spec edited    keep spec           PRD line 63
+  FR-005       PRD changed    update (dry run)    PRD line 65
+  FR-012       PRD changed    update (dry run)    PRD line 75
+  FR-013       PRD changed    update (dry run)    PRD line 76
+  checklist    PRD changed    update (dry run)
 
-6 drifted blocks, 36 in sync, 0 conflicts.
-Run `spec-bridge sync --write` to apply PRD-side changes (spec-side edits are kept).
+Run spec-bridge sync --write to apply the PRD-side changes. Spec-side edits are
+kept.
+keep spec: a developer edited the generated spec. Consider back-porting the
+change to the PRD.
 ```
 
 The conflict on FR-012 disappears once FR-005 says 14 days, so FR-012 is regenerated as well.
@@ -348,7 +369,7 @@ const files = emit(model, { target: 'openspec', number: 1, source: 'prd.md' });
 
 ## Contributing
 
-Rules are pluggable: one file per rule in `src/rules/`, registered in `src/rules/index.js`. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, tests, and how to add a rule, a section classifier or an input format. Please read the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues: see [SECURITY.md](SECURITY.md).
+Rules are pluggable: one file per rule in `src/rules/`, registered in `src/rules/index.js`. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, tests, and how to add a rule, a section classifier or an input format. To record a terminal demo, run `vhs docs/demo.tape` ([vhs](https://github.com/charmbracelet/vhs)). Please read the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues: see [SECURITY.md](SECURITY.md).
 
 ## Part of the PM tools family
 
@@ -370,3 +391,5 @@ If spec-bridge saved your team a round of "what did the PRD mean here?", a star 
 ## License
 
 [MIT](LICENSE) © 2026 yashkkapilesh
+
+The HTML report and share card embed two fonts under the SIL Open Font License 1.1: [Schibsted Grotesk](src/assets/fonts/OFL-SchibstedGrotesk.txt) and [JetBrains Mono](src/assets/fonts/OFL-JetBrainsMono.txt). The subset files and their licences live in `src/assets/fonts/`.

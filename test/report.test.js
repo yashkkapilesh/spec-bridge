@@ -12,7 +12,7 @@ evil.requirements[0].ears.ears = 'THE SYSTEM SHALL show <img src=x onerror=alert
 
 test('HTML report is self-contained, has a strict CSP and escapes PRD text', () => {
   const html = toHtml(evil, 'prd.md');
-  assert.match(html, /Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"/);
+  assert.match(html, /Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:"/);
   assert.ok(!html.includes('<script>alert'), 'no raw script');
   assert.ok(!html.includes('<img src=x'), 'no raw img');
   assert.ok(html.includes('&lt;script&gt;'));
@@ -26,8 +26,10 @@ test('SVG card escapes text and uses no external resources', () => {
   assert.ok(!svg.includes('<script'));
   assert.ok(!/href=|@import|url\(http/.test(svg));
   const card = toSvg(compileText(read(EXAMPLE), 'prd.md'));
-  assert.match(card, /18 agent-ready requirements/);
-  assert.match(card, /12 blockers/);
+  assert.match(card, /width="1200" height="630" viewBox="0 0 1200 630"/);
+  assert.match(card, /18 of 28 requirements/);
+  assert.match(card, />12</);
+  assert.match(card, /@font-face\{font-family:"Schibsted Grotesk"/);
 });
 
 test('SARIF, JSON, Markdown and terminal outputs', () => {

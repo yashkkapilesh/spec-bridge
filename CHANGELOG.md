@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Redesigned report surfaces as an engineering drawing: the HTML gap report and the 1200x630 share card draw
+  PRD sections, requirements and agent-ready / blocked as straight ribbons at true scale, with a title block.
+- HTML report: finding as the title, key figures inline, blockers grouped by type, requirements grouped by PRD
+  section, light and dark themes, works down to 400px. Embeds Schibsted Grotesk and JetBrains Mono (OFL).
+- Terminal output for `gaps`, `convert`, `demo` and `sync` fits 80 columns: readiness by section, blockers
+  grouped by type with wrapped fixes, drift grouped by file.
+- Markdown gap report adds a readiness-by-section table.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

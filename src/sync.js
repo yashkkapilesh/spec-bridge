@@ -13,6 +13,7 @@ import { compileText, emit, readPrd } from './generate.js';
 import { hash, today } from './util.js';
 import { normText } from './model.js';
 import { VERSION } from './version.js';
+import { formatSyncTerminal } from './report/terminal.js';
 
 export const LOCK_DIR = '.spec-bridge';
 
@@ -329,15 +330,16 @@ function detailFor(id, model, entry) {
 }
 
 /**
- * Render a sync result as a terminal/markdown table.
+ * Render a sync result as a Markdown table, or for the terminal (see report/terminal.js).
  * @param {SyncResult} r
- * @param {{markdown?: boolean}} [o]
+ * @param {{markdown?: boolean, color?: boolean}} [o]
  */
 export function formatSync(r, o = {}) {
+  if (!o.markdown) return formatSyncTerminal(r, { color: o.color });
   const out = [];
   if (r.errors.length) out.push(...r.errors.map((e) => `error: ${e}`), '');
   if (r.prdChanges.length) {
-    out.push(o.markdown ? '## PRD changes since last generation' : 'PRD changes since last generation:', '');
+    out.push('## PRD changes since last generation', '');
     for (const c of r.prdChanges) out.push(`- ${c.id} ${c.change} (line ${c.line}): ${c.text.slice(0, 90)}`);
     out.push('');
   }
@@ -346,14 +348,8 @@ export function formatSync(r, o = {}) {
     return out.join('\n');
   }
   const head = ['File', 'Block', 'PRD side', 'Spec side', 'Action', 'Detail'];
-  const rows = r.rows.map((x) => [x.file, x.id, x.prd, x.spec, x.action + (x.applied ? ' ✓' : !r.wrote && ['update', 'add', 'remove', 'create-file', 'overwrite'].includes(x.action) ? ' (dry run)' : ''), x.detail]);
-  if (o.markdown) {
-    out.push('## Drift', '', `| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`, ...rows.map((x) => `| ${x.join(' | ')} |`));
-  } else {
-    const w = head.map((h, i) => Math.max(h.length, ...rows.map((x) => String(x[i]).length)));
-    const line = (/** @type {string[]} */ x) => x.map((c, i) => String(c).padEnd(w[i])).join('  ').replace(/\s+$/, '');
-    out.push(line(head), line(w.map((n) => '-'.repeat(n))), ...rows.map(line));
-  }
+  const rows = r.rows.map((x) => [x.file, x.id, x.prd, x.spec, x.action + (x.applied ? ' (applied)' : !r.wrote && ['update', 'add', 'remove', 'create-file', 'overwrite'].includes(x.action) ? ' (dry run)' : ''), x.detail]);
+  out.push('## Drift', '', `| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`, ...rows.map((x) => `| ${x.join(' | ')} |`));
   out.push('', `${r.rows.length} drifted block${r.rows.length === 1 ? '' : 's'}, ${r.inSync} in sync, ${r.conflicts} conflict${r.conflicts === 1 ? '' : 's'}.`);
   if (!r.wrote && r.rows.some((x) => ['update', 'add', 'remove', 'create-file'].includes(x.action))) out.push('Run `spec-bridge sync --write` to apply PRD-side changes (spec-side edits are kept).');
   if (r.conflicts) out.push('Conflicts: both PRD and spec changed. Resolve by hand, or re-run with --prefer prd|spec.');
