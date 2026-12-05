@@ -1,3 +1,4 @@
+import { enhanceHtml } from './presentation.js';
 // Self-contained, XSS-safe HTML gap report, drawn as an engineering drawing sheet.
 import { esc, today } from '../util.js';
 import { RULES } from '../rules/index.js';
@@ -155,7 +156,7 @@ function status(st, readyWord = 'Ready', blockedWord = 'Blocked') {
  * @param {Model} model
  * @param {string} source
  */
-export function toHtml(model, source) {
+function raw_toHtml(model, source) {
   const s = model.summary;
   const blockers = model.findings.filter((f) => f.severity === 'blocker');
   const warnings = model.findings.filter((f) => f.severity === 'warning');
@@ -317,3 +318,5 @@ ${warnings.length ? `<p class="intro">Warnings do not block a handoff, but each 
 </html>
 `;
 }
+
+export function toHtml(...args) { return enhanceHtml(raw_toHtml(...args)); }
